@@ -21,6 +21,7 @@ def main():
         wf.readframes(wf.getnframes()),
         dtype=np.int16
     )
+
     sample_rate = wf.getframerate()
 
     running = True
@@ -30,7 +31,7 @@ def main():
                 running = False
 
         elapsed = pygame.time.get_ticks() / 1000
-        offset = int(elapsed * sample_rate)
+        offset = int(elapsed * sample_rate)  % len(samples)
 
         screen.fill((0, 0, 0))
         draw_waveform(screen, samples, offset)
